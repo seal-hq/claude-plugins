@@ -1,12 +1,15 @@
 {
   "name": "seal-hq",
-  "owner": { "name": "SEAL", "url": "https://seal.net" },
-  "description": "SEAL for Claude Code: large files and secrets without the chat.",
+  "owner": {
+    "name": "SEAL",
+    "url": "https://seal.net"
+  },
+  "description": "SEAL for agents: large files and secrets without the chat.",
   "plugins": [
     {
       "name": "seal",
       "source": "./",
-      "description": "Eight MCP tools (seal_share, seal_request, seal_pair, seal_open, seal_inbox, seal_run, seal_list, seal_revoke) and the seal skill."
+      "description": "Nine MCP tools (seal_share, seal_request, seal_pair, seal_open, seal_inbox, seal_run, seal_list, seal_link, seal_revoke) and the seal skill."
     }
   ]
 }

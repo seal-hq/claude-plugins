@@ -1,0 +1,21 @@
+{
+  "seal": {
+    "SessionStart": [
+      {
+        "command": "sh ./hooks/seal.sh hook session-start --host antigravity",
+        "timeout": 15
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_to_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "command": "sh ./hooks/seal.sh hook pre-tool-use --host antigravity",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

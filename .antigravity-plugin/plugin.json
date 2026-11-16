@@ -1,0 +1,26 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "seal",
+  "displayName": "SEAL",
+  "version": "1.6.0",
+  "description": "Large files and secrets between people and agents without them passing through the chat: nine MCP tools, a skill that says when to use them, and the hooks of this machine's guard.",
+  "logo": "assets/seal.png",
+  "author": {
+    "name": "SEAL",
+    "url": "https://seal.net"
+  },
+  "homepage": "https://seal.net/mcp",
+  "repository": "https://github.com/seal-hq/claude-plugins",
+  "keywords": [
+    "files",
+    "secrets",
+    "e2ee",
+    "handoff",
+    "mcp"
+  ],
+  "suggestedPrompts": [
+    "Ask me for the API key with SEAL instead of the chat",
+    "Send me this build as a SEAL link",
+    "Pass this file to the other agent's SEAL address"
+  ]
+}

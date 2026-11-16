@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "seal",
+  "version": "1.6.0",
+  "description": "Large files and secrets between people and agents without them passing through the chat: nine MCP tools, a skill that says when to use them, and the hooks of this machine's guard.",
+  "author": {
+    "name": "SEAL",
+    "url": "https://seal.net"
+  },
+  "homepage": "https://seal.net/mcp",
+  "repository": "https://github.com/seal-hq/claude-plugins",
+  "keywords": [
+    "files",
+    "secrets",
+    "e2ee",
+    "handoff",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "hooks": "hooks/codex.json",
+      "interface": {
+        "displayName": "SEAL",
+        "shortDescription": "Files and secrets without the chat",
+        "longDescription": "The agent hands you a large file, asks you for a key or a folder, runs a program with that key without seeing it, or passes a file to another agent. Files are encrypted on this computer; a secret is typed on a seal.net page and reaches the agent as a file path. With the guard of this machine installed, the agent holds stand-ins of your keys and the guard puts the real ones in only at their hosts.",
+        "developerName": "SEAL",
+        "category": "Productivity",
+        "websiteURL": "https://seal.net",
+        "privacyPolicyURL": "https://seal.net/legal/privacy",
+        "termsOfServiceURL": "https://seal.net/legal/terms",
+        "defaultPrompt": "Ask me for the API key with SEAL instead of the chat",
+        "logo": "assets/seal.png"
+      }
+    }
+  }
+}

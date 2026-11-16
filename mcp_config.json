@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "seal": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "sealnet-mcp@latest"
+      ]
+    }
+  }
+}

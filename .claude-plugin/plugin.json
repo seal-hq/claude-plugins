@@ -1,13 +1,28 @@
 {
   "name": "seal",
   "displayName": "SEAL",
-  "version": "1.5.2",
-  "description": "Large files and secrets between people and agents without them passing through the chat: eight MCP tools and a skill that says when to use them.",
-  "author": { "name": "SEAL", "url": "https://seal.net" },
+  "version": "1.6.0",
+  "description": "Large files and secrets between people and agents without them passing through the chat: nine MCP tools and a skill that says when to use them.",
+  "author": {
+    "name": "SEAL",
+    "url": "https://seal.net"
+  },
   "homepage": "https://seal.net/mcp",
   "repository": "https://github.com/seal-hq/claude-plugins",
-  "keywords": ["files", "secrets", "e2ee", "handoff", "mcp"],
+  "keywords": [
+    "files",
+    "secrets",
+    "e2ee",
+    "handoff",
+    "mcp"
+  ],
   "mcpServers": {
-    "seal": { "command": "npx", "args": ["-y", "sealnet-mcp"] }
+    "seal": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "sealnet-mcp"
+      ]
+    }
   }
 }
