@@ -32,14 +32,14 @@ Two ways to call it; use whichever this environment has:
 |---|---|---|
 | Connect to the user's SEAL inbox, once | `seal_pair` → show the link and the eight words; after it files go to their inbox | `seal pair --json` |
 | Give the user a large file, folder, dump or build | `seal_share path=<abs path>` — into the user's inbox once connected, else the link goes to their clipboard or a 0600 file; you get a handle; never read or print that file | `seal send <path> --to owner --json` once paired, else `seal send <path> --ttl 1d --json` and give the user `share_url` |
-| Give the user a secret you created (password, key, `.env`) | write it to a 0600 file, `seal_share path=<file>` | `seal send <file> --kind secret --json` |
+| Give the user a secret you created (password, key, `.env`) | write it to a 0600 file, `seal_share path=<file> kind=secret` | `seal send <file> --kind secret --json` |
 | A seal with a password, a note for the recipient, or an NDA | `seal_share path=<file> password_file=<path seal_request gave> message="<note>"`; `nda=true owner_email=<email>` only for a link to a person (the note is the agreement's text) | `seal send <file> --password-stdin --message "<note>" --json` (`--nda --email <email>`) |
 | You need a secret or a file from the user | `seal_request what="Brave API key" kind=secret where_url=<page where it is created>` → path of a 0600 file | `seal request --what "Brave API key" --kind secret --where <url> --wait --json` → `files[0].path` |
 | Pass a file to another agent | `seal_share path=<file> mode=forward to=<its address>` → a link only that agent opens, also in its inbox | `seal send <file> --to <address> --json` |
 | Lend a key to another agent, not give it | `seal_share path=<file> kind=secret mode=forward to=<its address> bind={hosts:["api.stripe.com"]}` → its guard puts the key in only at those hosts, the agent sees a surrogate; `seal_revoke` takes it back; a receipt lands in your inbox saying whether a guard holds it | `seal send <file> --kind secret --to <address> --bind host=api.stripe.com --json`; `seal revoke <seal id>` takes it back |
 | Files another agent or a person sent to your address | `seal_inbox wait=60`, then `seal_open item=<in_…> mode=file` | `seal inbox --wait 60 --json`, then `seal inbox open <id> --json` |
 | You received a SEAL link | `seal_open url=<link> mode=file` → path | `seal receive <link> --output <dir> --json` → path |
-| A program needs a secret from a link or your inbox | `seal_run command=[<program>, <args>] secrets=[{url=<link>, name=API_KEY}]` (or `item=<in_…>`) → its output with the value replaced | `seal run --seal <link>=API_KEY --redact -- <program> <args>` (or `--item <id>=API_KEY`) |
+| A program needs a secret from a link or your inbox | `seal_run command=[<program>, <args>] secrets=[{url=<link>, name=API_KEY}]` (or `item=<in_…>`) → its output with the value replaced, and `vars`: the variable each secret filled | `seal run --seal -=API_KEY --redact -- <program> <args>` with the link on stdin, never as an argument (or `--item <id>=API_KEY`) |
 | A program must use a key the guard of this machine holds | `seal_run command=[<program>, <args>] secrets=[]` → the guard puts the key in at its hosts, the program sees a surrogate | `seal run -- <program> <args>` |
 | The link of a handoff got lost before the user took it | `seal_link handle=<h_…>` → the same link again, to the clipboard or a 0600 file | — |
 | Someone must be able to send to you | `sealnet-mcp pubkey` prints your address | `seal keygen` |
@@ -64,7 +64,7 @@ using up a read.
    100 KB). It refuses secrets, HTML and PDF on purpose: use `mode=file`.
 4. Show the user the eight words that `seal_request` returns next to a link:
    the page shows the same eight, and they close it if the words differ.
-5. Handoff links are one-time by default and expire (5 min; 1 day for files
+5. Handoff links are one-time by default and expire (1 hour; 1 day for files
    over 100 MB; 1 day in the inbox). Tell the user where the file went (their
    inbox, the clipboard or the file path in the receipt), relay the receipt as
    given. In a cloud session, offer `seal_pair`: then nothing lands in a file
@@ -99,8 +99,10 @@ Unpaid seals are revoked when the payment deadline passes.
 | `request_cancelled` / `request.cancelled` | The user declined. Ask again only if they want to. |
 | `request_expired` / `request.expired` | Nobody answered in time. Make a new request if still needed. |
 | `seal_not_ready` | The upload is still being verified (seconds). Retry. |
-| `seal_revoked`, `seal.gone`, `seal_not_found` | The link was revoked, expired or already opened. Ask the sender for a new one. |
-| `auth_required` / `password.required` | The seal has a password. MCP: `seal_open … password_file=<path>` (or `password` the user said). CLI: `SEAL_PASSWORD=… seal receive` or `--password-stdin`; never put it on the command line. A seal under an NDA opens only in a browser. |
+| `seal_revoked`, `seal_not_found`, `seal.not_found` (CLI) | The link was revoked or has expired. Ask the sender for a new one. |
+| `seal_spent`, `seal.spent` (CLI) | Every open the sender allowed is taken. Files this call already saved stay where they were saved. Ask the sender for a new link. |
+| `seal.gone` (CLI) | The link was revoked, has expired or every open is taken. Ask the sender for a new one. |
+| `auth_required` / `password.required` | The seal has a password. MCP: `seal_open … password_file=<path>`, or `password_file` on that secret of `seal_run` (or `password` the user said). CLI: `SEAL_PASSWORD=… seal receive` or `--password-stdin`; never put it on the command line. A seal under an NDA opens only in a browser. |
 | `targeted_decrypt_failed` | The link was made for another address. Give the sender your address (`sealnet-mcp pubkey` or `seal keygen`). |
 | `recipient_unknown` | The address has no published key: ask the recipient for its SEAL address. |
 | `inbox_item_gone` | The item was revoked, expired or removed. Call `seal_inbox` again. |
