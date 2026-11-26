@@ -100,8 +100,10 @@ Unpaid seals are revoked when the payment deadline passes.
 | `request_expired` / `request.expired` | Nobody answered in time. Make a new request if still needed. |
 | `seal_not_ready` | The upload is still being verified (seconds). Retry. |
 | `seal_revoked`, `seal_not_found`, `seal.not_found` (CLI) | The link was revoked or has expired. Ask the sender for a new one. |
-| `seal_spent`, `seal.spent` (CLI) | Every open the sender allowed is taken. Files this call already saved stay where they were saved. Ask the sender for a new link. |
+| `seal_spent`, `seal.spent` (CLI) | Every open the sender allowed is taken. Files this call already saved stay where they were saved. Ask the sender to send it again. |
 | `seal.gone` (CLI) | The link was revoked, has expired or every open is taken. Ask the sender for a new one. |
+| `file.revoked`, `file.spent`, `file.not_found`, `file.rejected` (CLI) | That one file did not come: its sender took it back, its downloads are spent, it is gone, or the server rejected its stored bytes. The seal's other files still open. `seal receive` and `seal inbox open` go on to the next file and exit with this code; under `--json` the error object lists the files saved in `files` and each one that did not come in `refused`. Ask the sender for the missing ones. |
+| `file.tampered` (CLI, exit 4) | The server's record of that one file does not open with its key, so the file was not taken. The seal's other files still come. Ask the sender to send it again. |
 | `auth_required` / `password.required` | The seal has a password. MCP: `seal_open … password_file=<path>`, or `password_file` on that secret of `seal_run` (or `password` the user said). CLI: `SEAL_PASSWORD=… seal receive` or `--password-stdin`; never put it on the command line. A seal under an NDA opens only in a browser. |
 | `targeted_decrypt_failed` | The link was made for another address. Give the sender your address (`sealnet-mcp pubkey` or `seal keygen`). |
 | `recipient_unknown` | The address has no published key: ask the recipient for its SEAL address. |
