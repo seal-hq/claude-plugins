@@ -1,7 +1,7 @@
 {
   "name": "seal",
   "displayName": "SEAL",
-  "version": "1.6.3",
+  "version": "1.6.5",
   "description": "Large files and secrets between people and agents without them passing through the chat: nine MCP tools and a skill that says when to use them.",
   "author": {
     "name": "SEAL",
