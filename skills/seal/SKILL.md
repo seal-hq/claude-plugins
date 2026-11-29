@@ -112,6 +112,7 @@ Unpaid seals are revoked when the payment deadline passes.
 | `owner_not_paired` | Not connected to the user's inbox, or connected before the address change: call `seal_pair` again (or set `SEAL_OWNER`). |
 | `pair_expired` / `pair_cancelled` | Nobody connected, or the user declined. Call `seal_pair` again only if they want to. |
 | `run_cli_missing` | `seal_run` needs the `seal` CLI: `curl -fsSL https://seal.net/install.sh \| sh`. |
+| `run_name_required` / `run.name_required` (CLI) | Give that secret `name` (`seal run`: `=NAME`), the variable the program reads. Its file names the variable only for an inbox item the user sent. |
 | `run_timeout` | The program ran past `timeout` (default 120 s, up to 600) and was killed. |
 | `size_over_limit` | Larger than the tier holds: split it or pick a bigger `tier`. |
 | `confirmation.required` (CLI) | The command asks before acting; add `--force` if the user agreed. |
