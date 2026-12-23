@@ -9,7 +9,7 @@
     {
       "name": "seal",
       "source": "./",
-      "description": "Nine MCP tools (seal_share, seal_request, seal_pair, seal_open, seal_inbox, seal_run, seal_list, seal_link, seal_revoke) and the seal skill."
+      "description": "Nine MCP tools (seal_share, seal_request, seal_pair, seal_open, seal_inbox, seal_run, seal_list, seal_link, seal_revoke), the seal skill, and the hooks of this machine's guard."
     }
   ]
 }

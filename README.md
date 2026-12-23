@@ -24,6 +24,7 @@ With the `seal` CLI installed (`curl -fsSL https://seal.net/install.sh | sh`) an
 | A key of the guard printed by a program reaches the model as its stand-in | yes | the model is told | no | yes |
 | A key pasted into a prompt is stopped | yes | yes | no | yes |
 | A stand-in written as a literal where a variable belongs is refused | yes | yes | yes | yes |
+| A call that names the guard's own files is refused and the user is told | every tool | the shell and writes | the shell and writes | the shell and writes |
 
 A container (`docker run`, `docker build`, `docker compose`) starts without the guard and the model is told so. On Windows the hooks check and warn, and programs go through the guard when the model runs them with `seal_run`. Without a `seal` or a running guard the hooks answer nothing and the session starts with one line saying so.
 
