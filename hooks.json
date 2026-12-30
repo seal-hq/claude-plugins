@@ -8,11 +8,22 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "run_command|write_to_file|replace_file_content|multi_replace_file_content",
+        "matcher": "*",
         "hooks": [
           {
             "command": "sh ./hooks/seal.sh hook pre-tool-use --host antigravity",
             "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "command": "sh ./hooks/seal.sh hook post-tool-use --host antigravity",
+            "timeout": 30
           }
         ]
       }

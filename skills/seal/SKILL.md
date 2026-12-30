@@ -23,8 +23,9 @@ Two ways to call it; use whichever this environment has:
 - **MCP tools** `seal_share`, `seal_request`, `seal_pair`, `seal_open`,
   `seal_inbox`, `seal_run`, `seal_list`, `seal_link`, `seal_revoke` (server
   `sealnet-mcp`, started with `npx -y sealnet-mcp@latest`).
-- **CLI** `seal` (`curl -fsSL https://seal.net/install.sh | sh`). Pass `--json`:
-  stdout is then one JSON object, progress and messages go to stderr.
+- **CLI** `seal` (`curl -fsSL https://seal.net/install.sh | sh`, on Windows
+  `irm https://seal.net/install.ps1 | iex` in PowerShell). Pass
+  `--json`: stdout is then one JSON object, progress and messages go to stderr.
 
 ## Pick the path
 
@@ -111,7 +112,7 @@ Unpaid seals are revoked when the payment deadline passes.
 | `inbox_full` | The recipient's inbox is full. Retry later, or hand the link over another way. |
 | `owner_not_paired` | Not connected to the user's inbox, or connected before the address change: call `seal_pair` again (or set `SEAL_OWNER`). |
 | `pair_expired` / `pair_cancelled` | Nobody connected, or the user declined. Call `seal_pair` again only if they want to. |
-| `run_cli_missing` | `seal_run` needs the `seal` CLI: `curl -fsSL https://seal.net/install.sh \| sh`. |
+| `run_cli_missing` | `seal_run` needs the `seal` CLI: `curl -fsSL https://seal.net/install.sh \| sh`, on Windows `irm https://seal.net/install.ps1 \| iex`. |
 | `run_name_required` / `run.name_required` (CLI) | Give that secret `name` (`seal run`: `=NAME`), the variable the program reads. Its file names the variable only for an inbox item the user sent. |
 | `run_timeout` | The program ran past `timeout` (default 120 s, up to 600) and was killed. |
 | `size_over_limit` | Larger than the tier holds: split it or pick a bigger `tier`. |
@@ -119,7 +120,8 @@ Unpaid seals are revoked when the payment deadline passes.
 | `client_outdated` (CLI exit 7) | The client is outdated: run the command from the answer. |
 
 CLI exit codes: 0 ok, 2 input, 3 network, 4 server, 5 access (password,
-revoked, expired), 6 payment, 7 outdated client (`seal update`).
+revoked, expired), 6 payment, 7 outdated client (`seal update`), 8 revoked,
+but a key lent with the seal works or may work.
 
 ## Other languages
 

@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "seal hook session-start --host gemini || true",
+            "command": "sh \"${extensionPath}/hooks/seal.sh\" hook session-start --host gemini",
             "timeout": 15000
           }
         ]
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "seal hook user-prompt-submit --host gemini || true",
+            "command": "sh \"${extensionPath}/hooks/seal.sh\" hook user-prompt-submit --host gemini",
             "timeout": 10000
           }
         ]
@@ -24,11 +24,11 @@
     ],
     "BeforeTool": [
       {
-        "matcher": "run_shell_command|write_file|replace",
+        "matcher": "*",
         "hooks": [
           {
             "type": "command",
-            "command": "seal hook pre-tool-use --host gemini || true",
+            "command": "sh \"${extensionPath}/hooks/seal.sh\" hook pre-tool-use --host gemini",
             "timeout": 10000
           }
         ]
@@ -36,11 +36,11 @@
     ],
     "AfterTool": [
       {
-        "matcher": "run_shell_command",
+        "matcher": "*",
         "hooks": [
           {
             "type": "command",
-            "command": "seal hook post-tool-use --host gemini || true",
+            "command": "sh \"${extensionPath}/hooks/seal.sh\" hook post-tool-use --host gemini",
             "timeout": 30000
           }
         ]

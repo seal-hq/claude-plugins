@@ -15,14 +15,24 @@
     ],
     "preToolUse": [
       {
-        "matcher": "Shell|Write",
         "command": "sh ./hooks/seal.sh hook pre-tool-use --host cursor",
         "timeout": 10
       }
     ],
+    "beforeReadFile": [
+      {
+        "command": "sh ./hooks/seal.sh hook pre-tool-use --host cursor",
+        "timeout": 30
+      }
+    ],
     "postToolUse": [
       {
-        "matcher": "Shell",
+        "command": "sh ./hooks/seal.sh hook post-tool-use --host cursor",
+        "timeout": 30
+      }
+    ],
+    "postToolUseFailure": [
+      {
         "command": "sh ./hooks/seal.sh hook post-tool-use --host cursor",
         "timeout": 30
       }

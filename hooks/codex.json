@@ -5,7 +5,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "seal hook session-start --host codex || true",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/seal.sh\" hook session-start --host codex",
+            "commandWindows": "seal hook session-start --host codex || exit 0",
             "timeout": 15
           }
         ]
@@ -16,7 +17,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "seal hook user-prompt-submit --host codex || true",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/seal.sh\" hook user-prompt-submit --host codex",
+            "commandWindows": "seal hook user-prompt-submit --host codex || exit 0",
             "timeout": 10
           }
         ]
@@ -24,11 +26,11 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "^(Bash|apply_patch)$",
         "hooks": [
           {
             "type": "command",
-            "command": "seal hook pre-tool-use --host codex || true",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/seal.sh\" hook pre-tool-use --host codex",
+            "commandWindows": "seal hook pre-tool-use --host codex || exit 0",
             "timeout": 10
           }
         ]
@@ -36,11 +38,11 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "^Bash$",
         "hooks": [
           {
             "type": "command",
-            "command": "seal hook post-tool-use --host codex || true",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/seal.sh\" hook post-tool-use --host codex",
+            "commandWindows": "seal hook post-tool-use --host codex || exit 0",
             "timeout": 30
           }
         ]
